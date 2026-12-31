@@ -15,12 +15,13 @@ type Props = {
 
 export const imageSize = (name: ImageName) => images[name];
 
+/** Trong lúc chờ tải, ô ảnh mang màu trung bình của chính ảnh đó (tone trong images.json). */
 export default function Img({ name, alt, sizes, focus = "50% 35%", preload, className }: Props) {
-  const { src, width, height, blur } = images[name];
+  const { src, width, height, tone } = images[name];
   return (
     <Image
       src={src} width={width} height={height} alt={alt} sizes={sizes} quality={75}
-      placeholder="blur" blurDataURL={blur} className={className} style={{ objectPosition: focus }}
+      className={className} style={{ objectPosition: focus, backgroundColor: tone }}
       {...(preload ? { preload: true, fetchPriority: "high" as const } : {})}
     />
   );

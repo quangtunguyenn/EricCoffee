@@ -25,7 +25,7 @@ export default async function ArticlePage({ params }: Props) {
         <div className="wrap read__top">
           <div>
             <nav className="crumbs" aria-label="Đường dẫn"><Link href="/kien-thuc">Kiến thức</Link><Link href="/kien-thuc">{a.topic}</Link></nav>
-            <h1 data-split>{a.title}</h1>
+            <h1 className="enter">{a.title}</h1>
             <p className="lead">{a.excerpt}</p>
           </div>
           <div className="read__pic" data-unveil><Img name={a.image} alt={a.alt} sizes="(max-width: 900px) 100vw, 48vw" focus={a.focus} preload /></div>

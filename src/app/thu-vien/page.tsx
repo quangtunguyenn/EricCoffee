@@ -9,8 +9,8 @@ export default function GalleryPage() {
     <section className="page">
       <div className="wrap">
         <header className="page__head">
-          <h1 data-split>Một ngày ở xưởng, qua ảnh</h1>
-          <p className="lead" data-rise>Toàn bộ là ảnh của Eric Coffee. Ảnh mới được đăng thường xuyên trên <a className="textlink" href={site.facebook} target="_blank" rel="noreferrer">fanpage</a>.</p>
+          <h1 className="enter">Một ngày ở xưởng, qua ảnh</h1>
+          <p className="lead enter">Toàn bộ là ảnh của Eric Coffee. Ảnh mới được đăng thường xuyên trên <a className="textlink" href={site.facebook} target="_blank" rel="noreferrer">fanpage</a>.</p>
         </header>
         <GalleryWall />
       </div>

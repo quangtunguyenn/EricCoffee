@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Catalogue from "@/components/Catalogue";
+import Catalogue, { CatalogueList } from "@/components/Catalogue";
 import OrderSteps from "@/components/OrderSteps";
 import { priceDate } from "@/data/products";
 
@@ -11,10 +11,10 @@ export default function ProductsPage() {
     <section className="page">
       <div className="wrap">
         <header className="page__head">
-          <h1 data-split>Cà phê của xưởng</h1>
-          <p className="lead" data-rise>Giá tham khảo tháng {priceDate}, chưa gồm phí giao. Đủ khối lượng sỉ thì giỏ hàng tự đổi sang giá sỉ.</p>
+          <h1 className="enter">Cà phê của xưởng</h1>
+          <p className="lead enter">Giá tham khảo tháng {priceDate}, chưa gồm phí giao. Đủ khối lượng sỉ thì giỏ hàng tự đổi sang giá sỉ.</p>
         </header>
-        <Suspense fallback={<div className="grid" style={{ minHeight: "100vh" }} />}><Catalogue /></Suspense>
+        <Suspense fallback={<CatalogueList />}><Catalogue /></Suspense>
         <h2 className="prices__sub">Đặt hàng thế nào</h2>
         <OrderSteps />
       </div>

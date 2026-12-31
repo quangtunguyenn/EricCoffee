@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { orderSteps } from "@/data/content";
 import { getProduct } from "@/data/products";
 import { vnd } from "@/lib/format";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { useMotion } from "@/lib/motion";
 import { Bean, Zalo } from "./Icons";
 import Img from "./Img";
 import Logo from "./Logo";
@@ -37,7 +37,7 @@ const scenes = [
 export default function OrderSteps() {
   const root = useRef<HTMLOListElement>(null);
 
-  useGSAP(() => {
+  useMotion(root, ({ gsap, near }) => near([root.current!], () => {
     const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 78%", once: true } });
     gsap.utils.toArray<HTMLElement>(".order__step").forEach((li, i) => {
       const at = i * 0.38, q = gsap.utils.selector(li);
@@ -49,7 +49,7 @@ export default function OrderSteps() {
         .fromTo(q(".order__line i"), { left: "0%", rotation: 0 }, { left: "100%", rotation: 300, duration: 0.75, ease: "power1.inOut" }, at + 0.3)
         .to(q(".order__line i"), { autoAlpha: 0, scale: 0.4, duration: 0.25 }, at + 1);
     });
-  }, { scope: root });
+  }));
 
   return (
     <ol className="order" ref={root}>

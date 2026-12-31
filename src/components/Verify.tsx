@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { site } from "@/data/site";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useMotion } from "@/lib/motion";
 import Img from "./Img";
 import { Arrow } from "./Icons";
 
@@ -16,18 +16,18 @@ const ways = [
 /** Ảnh kho hàng mở rộng ra hết màn hình theo tay cuộn, rồi tới bốn cách tự kiểm chứng. */
 export default function Verify() {
   const root = useRef<HTMLElement>(null);
-  useGSAP(() => {
+  useMotion(root, ({ gsap, ScrollTrigger, near }) => near([root.current!], () => {
     const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } })
       .fromTo(".verify__photo img", { scale: 1.18 }, { scale: 1, duration: 100 }, 0)
       .fromTo(".verify__photo", { clipPath: "inset(14% 16% 10% 16% round 0px 160px 0px 0px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", duration: 75 }, 20);
     // Ảnh chỉ mở ra, không khép lại khi cuộn ngược. Về trạng thái đầu lúc cả phần này đã ở dưới màn hình.
     let best = 0;
-    const open = (s: ScrollTrigger) => { if (s.progress > best) { best = s.progress; gsap.to(tl, { progress: best, duration: 0.5, overwrite: true }); } };
+    const open = (s: { progress: number }) => { if (s.progress > best) { best = s.progress; gsap.to(tl, { progress: best, duration: 0.5, overwrite: true }); } };
     ScrollTrigger.create({
       trigger: root.current, start: "top bottom", end: "top top", onUpdate: open, onRefresh: open,
       onLeaveBack: () => { best = 0; gsap.killTweensOf(tl); tl.progress(0); },
     });
-  }, { scope: root });
+  }, 150));
   return (
     <section className="verify" ref={root}>
       <div className="verify__photo">

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { gallery, galleryGroups, type GalleryGroup } from "@/data/content";
-import { ScrollTrigger, gsap, useGSAP } from "@/lib/gsap";
+import { useMotion } from "@/lib/motion";
 import Img, { imageSize } from "./Img";
 import { Arrow, Close } from "./Icons";
 
@@ -14,13 +14,14 @@ export default function GalleryWall() {
   const cur = list[at] ?? list[0];
   const go = (d: number) => setAt((i) => (i + d + list.length) % list.length);
 
-  useGSAP(() => {
-    ScrollTrigger.batch(wall.current!.children, {
+  useMotion(wall, ({ gsap, ScrollTrigger, cold }) => {
+    const items = Array.from(wall.current!.children).filter((el) => !cold || el.getBoundingClientRect().top > window.innerHeight * 0.94);
+    if (items.length) ScrollTrigger.batch(items, {
       start: "top 94%", once: true,
       onEnter: (els) => gsap.fromTo(els, { y: 44, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.06, clearProps: "all" }),
     });
     ScrollTrigger.refresh();
-  }, { dependencies: [group], revertOnUpdate: true });
+  }, [group]);
 
   useEffect(() => {
     const d = dialog.current!;
@@ -39,7 +40,7 @@ export default function GalleryWall() {
       <div className="wall" ref={wall}>
         {list.map((g, i) => (
           <button key={g.image} type="button" onClick={() => open(i)} aria-label={`Phóng to: ${g.alt}`}>
-            <Img name={g.image} alt={g.alt} sizes="(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 25vw" /><span>{g.alt}</span>
+            <Img name={g.image} alt={g.alt} sizes="(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 25vw" preload={i === 0} /><span>{g.alt}</span>
           </button>
         ))}
       </div>

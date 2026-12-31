@@ -35,7 +35,7 @@ export default async function ProductPage({ params }: Props) {
               <div className="detail__thumbs" data-rise="children">{p.gallery.map((g) => <div key={g.image}><Img name={g.image} alt={g.alt} sizes="(max-width: 900px) 50vw, 23vw" /></div>)}</div>
             </div>
             <div className="detail__copy">
-              <h1 data-split>{p.full}</h1>
+              <h1 className="enter">{p.full}</h1>
               <p className="lead">{p.summary}</p>
               <Blend blend={p.blend} />
               <BuyBox p={p} />
@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
       <section className="section related">
-        <div className="wrap"><h2 data-split>Xem thêm từ xưởng</h2><div className="grid" data-rise="children">{related.map((o) => <ProductCard key={o.slug} p={o} sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 25vw" />)}</div></div>
+        <div className="wrap"><h2 data-split>Xem thêm từ xưởng</h2><div className="grid" data-rise="children">{related.map((o) => <ProductCard key={o.slug} p={o} sizes="(max-width: 1000px) 48vw, 23vw" />)}</div></div>
       </section>
     </>
   );

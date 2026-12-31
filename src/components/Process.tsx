@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { steps } from "@/data/content";
 import { foldWhenPassed } from "@/lib/fold";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useMotion } from "@/lib/motion";
 import Img from "./Img";
 import TornEdge from "./TornEdge";
 
@@ -11,7 +11,8 @@ export default function Process() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useMotion(root, (kit) => kit.near([root.current!], () => {
+    const { gsap, ScrollTrigger } = kit;
     const mm = gsap.matchMedia();
     mm.add("(min-width: 901px)", () => {
       const el = root.current!, tr = track.current!;
@@ -25,10 +26,10 @@ export default function Process() {
       gsap.utils.toArray<HTMLElement>(".step__media img").forEach((img) => {
         gsap.fromTo(img, { xPercent: -5 }, { xPercent: 5, ease: "none", scrollTrigger: { trigger: img.parentElement, containerAnimation: run, start: "left right", end: "right left", scrub: true } });
       });
-      const unfold = foldWhenPassed(el, (folded) => { short = folded; setLen(); });
+      const unfold = foldWhenPassed(kit, el, (folded) => { short = folded; setLen(); });
       return () => { unfold(); ScrollTrigger.removeEventListener("refreshInit", setLen); el.style.removeProperty("--travel"); };
     });
-  }, { scope: root });
+  }, 200));
 
   return (
     <section className="process" ref={root}>

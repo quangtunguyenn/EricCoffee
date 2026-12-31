@@ -22,6 +22,7 @@ export default function Header() {
   // Menu gắn với đường dẫn đang mở, nên chuyển trang là tự đóng
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path;
+  const [seen, setSeen] = useState(false); // ảnh trong menu chỉ tải khi menu được mở lần đầu
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -53,11 +54,11 @@ export default function Header() {
         </nav>
         <button type="button" className="header__cart" aria-label={`Mở giỏ hàng, ${count} mặt hàng`} onClick={() => setDrawer(true)}><Bag /><span>Giỏ hàng</span>{count > 0 && <i className="badge" key={count}>{count}</i>}</button>
         <Link className="btn btn--solid header__cta" href="/bao-gia?nhu-cau=gia">Báo giá sỉ</Link>
-        <button className="burger" type="button" aria-expanded={open} aria-controls="menu" aria-label={open ? "Đóng menu" : "Mở menu"} onClick={() => setOpenAt(open ? null : path)}><i /><i /></button>
+        <button className="burger" type="button" aria-expanded={open} aria-controls="menu" aria-label={open ? "Đóng menu" : "Mở menu"} onClick={() => { setSeen(true); setOpenAt(open ? null : path); }}><i /><i /></button>
       </div>
       <div className="menu" id="menu" inert={!open} data-lenis-prevent>
         <ul className="menu__shop" aria-label="Mua nhanh">
-          {shelves.map((c) => <li key={c.id}><Link href={`/san-pham?loai=${c.id}`} onClick={() => setOpenAt(null)}><Img name={c.thumb} alt="" sizes="60px" focus="50% 50%" /><span><b>{c.label}</b>từ {vnd(c.from)}</span></Link></li>)}
+          {shelves.map((c) => <li key={c.id}><Link href={`/san-pham?loai=${c.id}`} onClick={() => setOpenAt(null)}>{seen ? <Img name={c.thumb} alt="" sizes="60px" focus="50% 50%" /> : <i />}<span><b>{c.label}</b>từ {vnd(c.from)}</span></Link></li>)}
         </ul>
         <nav aria-label="Menu di động">
           {[{ href: "/", label: "Trang chủ" }, ...nav].map((n) => <Link key={n.href} href={n.href} aria-current={(n.href === "/" ? path === "/" : path.startsWith(n.href)) ? "page" : undefined} onClick={() => setOpenAt(null)}>{n.label}<Arrow /></Link>)}

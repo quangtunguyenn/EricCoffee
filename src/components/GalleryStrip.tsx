@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { site } from "@/data/site";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { useMotion } from "@/lib/motion";
 import Img, { type ImageName } from "./Img";
 import { Arrow } from "./Icons";
 import TornEdge from "./TornEdge";
@@ -16,11 +16,11 @@ const cols: [ImageName, string, string?][][] = [
 
 export default function GalleryStrip() {
   const root = useRef<HTMLElement>(null);
-  useGSAP(() => {
+  useMotion(root, ({ gsap, near }) => near([root.current!], () => {
     gsap.utils.toArray<HTMLElement>(".strip__col").forEach((c, i) => {
       gsap.fromTo(c, { yPercent: i % 2 ? -16 : 5 }, { yPercent: i % 2 ? 3 : -15, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: 0.5 } });
     });
-  }, { scope: root });
+  }, 150));
   return (
     <section className="strip" ref={root}>
       <TornEdge tone="coal" seed={34} />

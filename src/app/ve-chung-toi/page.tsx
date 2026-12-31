@@ -16,8 +16,8 @@ export default function AboutPage() {
       <section className="page story">
         <div className="wrap story__top">
           <div className="story__copy">
-            <h1 data-split>Về chúng tôi</h1>
-            <p className="lead" data-rise>Eric Coffee đặt xưởng tại Hòa Ninh, Di Linh. Hơn 5 năm làm nghề, chúng tôi vẫn giữ một cách làm: hạt phải đạt cỡ, đều màu, rồi mới vào máy rang.</p>
+            <h1 className="enter">Về chúng tôi</h1>
+            <p className="lead enter">Eric Coffee đặt xưởng tại Hòa Ninh, Di Linh. Hơn 5 năm làm nghề, chúng tôi vẫn giữ một cách làm: hạt phải đạt cỡ, đều màu, rồi mới vào máy rang.</p>
             <p data-rise>Xưởng bán nhân xanh cho các xưởng rang khác, và rang, đóng túi cho quán, đại lý, người uống ở nhà. Dù lấy một ký hay cả lô, bạn đều làm việc với chính nơi sàng hạt và rang mẻ đó.</p>
             <dl className="about__facts" data-rise="children">
               <div><dt><span data-count="75000">75.000</span></dt><dd>người theo dõi fanpage</dd></div>

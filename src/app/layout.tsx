@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Ephesis, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingContact from "@/components/FloatingContact";
 import Header from "@/components/Header";
@@ -11,9 +11,10 @@ import "@/styles/home.css";
 import "@/styles/pages.css";
 import "@/styles/shop.css";
 
-const display = Newsreader({ subsets: ["vietnamese", "latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-display", display: "swap" });
-const body = Be_Vietnam_Pro({ subsets: ["vietnamese", "latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
-const script = Ephesis({ subsets: ["vietnamese", "latin"], weight: "400", variable: "--font-script", display: "swap", preload: false });
+// Font tự lưu, đã lược còn chữ Việt và Latin (src/fonts). Newsreader giữ trục nét theo cỡ chữ, độ đậm cố định 500.
+const display = localFont({ src: [{ path: "../fonts/newsreader-500.woff2", weight: "500", style: "normal" }, { path: "../fonts/newsreader-500-nghieng.woff2", weight: "500", style: "italic" }], variable: "--font-display", display: "swap", adjustFontFallback: "Times New Roman" });
+const body = localFont({ src: [{ path: "../fonts/be-vietnam-pro-400.woff2", weight: "400" }, { path: "../fonts/be-vietnam-pro-500.woff2", weight: "500" }, { path: "../fonts/be-vietnam-pro-600.woff2", weight: "600" }], variable: "--font-body", display: "swap", preload: false });
+const script = localFont({ src: "../fonts/ephesis-400.woff2", variable: "--font-script", display: "swap", preload: false, adjustFontFallback: false });
 
 const description = "Cà phê nhân S16, S18 lựa màu kỹ, cà phê rang mộc nguyên chất và cà phê bột từ xưởng rang Eric Coffee ở Di Linh, Lâm Đồng. Gửi mẫu, giao sỉ toàn quốc.";
 

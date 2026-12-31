@@ -1,13 +1,12 @@
-"use client";
-import { gsap, ScrollTrigger } from "./gsap";
+import type { Kit } from "./motion";
 import { isGliding, shiftScroll } from "./smooth";
 
 /**
  * Cảnh ghim chỉ diễn trọn khi cuộn xuống. Khi cảnh đã trôi hẳn lên trên màn hình thì rút ngắn quãng cuộn,
  * để lúc cuộn ngược khách đi qua nhanh. Khi khách đã ở phía trên cảnh thì trả lại độ dài đầy đủ.
- * Cả hai lần đổi đều diễn ra ngoài màn hình. Gọi bên trong useGSAP.
+ * Cả hai lần đổi đều diễn ra ngoài màn hình. Gọi bên trong useMotion.
  */
-export function foldWhenPassed(el: HTMLElement, set: (folded: boolean) => void) {
+export function foldWhenPassed({ gsap, ScrollTrigger }: Kit, el: HTMLElement, set: (folded: boolean) => void) {
   let folded = false, alive = true;
 
   const apply = (next: boolean) => {

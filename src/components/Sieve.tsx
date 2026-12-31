@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { foldWhenPassed } from "@/lib/fold";
-import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useMotion } from "@/lib/motion";
 
 const notes = [
   { title: "Trên sàng 18", text: "Hạt từ khoảng 7,14 mm nằm lại ở tầng đầu. Đây là lô S18, hạt lớn và đều." },
@@ -73,7 +73,8 @@ export default function Sieve() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(0);
 
-  useGSAP(() => {
+  useMotion(root, (kit) => kit.near([root.current!], () => {
+    const { ScrollTrigger } = kit;
     const cv = canvas.current!, ctx = cv.getContext("2d")!;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const sprites = ([["#D9D5B4", "#B4AF88", "#7F7B58"], ["#CFCDB0", "#A5A47E", "#706F4E"], ["#E0D8B6", "#BEB189", "#89795A"], ["#C9CCB0", "#9DA17F", "#686D50"]] as [string, string, string][]).map((t) => sprite(t, dpr));
@@ -144,14 +145,14 @@ export default function Sieve() {
       onToggle: (s) => { cancelAnimationFrame(raf); if (s.isActive) raf = requestAnimationFrame(draw); },
     });
     // Đã xem hết thì sàng giữ nguyên cảnh hạt nằm yên, cuộn ngược lên chỉ đi qua một màn hình
-    const unfold = foldWhenPassed(root.current!, (folded) => {
+    const unfold = foldWhenPassed(kit, root.current!, (folded) => {
       short = folded;
       root.current?.classList.toggle("is-short", folded);
       if (folded) now = target = 1;
       else { now = target = 0; step = 0; setActive(0); }
     });
     return () => { unfold(); cancelAnimationFrame(raf); ro.disconnect(); };
-  }, { scope: root });
+  }, 150));
 
   return (
     <section className="sieve" ref={root} id="sang-hat">
