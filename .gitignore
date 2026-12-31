@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.vercel
+
+# Ảnh gốc của khách có thông tin riêng tư, chỉ giữ trên máy
+/photos-data
+/favicon-eric-coffee
+/326496419_*
+/GHI-CHU-NOI-BO.md
